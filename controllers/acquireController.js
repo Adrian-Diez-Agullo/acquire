@@ -1,13 +1,13 @@
-// controllers/acquireController.js
+
 const kunnaService = require('../services/kunnaService');
-const PreparedData = require('../models/preparedData'); // <--- Importamos el Modelo
+const PreparedData = require('../models/preparedData'); 
 
 async function acquireData(req, res) {
     try {
-        // 1. Llamamos al servicio para que haga el trabajo sucio
+        
         const data = await kunnaService.getCleanDataFromKunna();
 
-        // 2. Creamos la instancia de Mongoose (Aquí "rellenamos el molde")
+        
         const newData = new PreparedData({
             features: data.features,
             featureCount: 7,
@@ -17,11 +17,11 @@ async function acquireData(req, res) {
             fetchMeta: data.fetchMeta
         });
 
-        // 3. GUARDAMOS EN MONGODB
+        
         const savedData = await newData.save();
         console.log(`[ACQUIRE] Dato guardado con ID: ${savedData._id}`);
 
-        // 4. Respondemos al cliente (Orquestador/Postman)
+        
         res.status(201).json({
             dataId: savedData._id,
             features: savedData.features,
@@ -36,7 +36,7 @@ async function acquireData(req, res) {
     }
 }
 
-// Endpoint de salud
+
 function health(req, res) {
     res.json({ status: 'ok', service: 'acquire' });
 }
